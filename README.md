@@ -1,14 +1,26 @@
-<div align="center">
+name: Generate Snake
 
-![streak](https://demolab.com)
+on:
+  schedule:
+    - cron: "0 */12 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
 
-</div>
+permissions:
+  contents: write
 
-<div align="center">
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/github-snake.svg?color_snake=#ec4899&color_dots=#ebedf0,#9be9a8,#40c463,#30a14e,#216e39
+            dist/github-snake-dark.svg?palette=github-dark&color_snake=#ec4899&color_dots=#ebedf0,#9be9a8,#40c463,#30a14e,#216e39
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/harithdarwish/harithdarwish/output/github-snake-dark.svg">
-  <img alt="snake" src="https://raw.githubusercontent.com/harithdarwish/harithdarwish/output/github-snake.svg">
-</picture>
-
-</div>
+      - uses: crazy-max/ghaction-github-pages@v3.1.0
