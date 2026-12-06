@@ -1,26 +1,3 @@
-name: Generate Snake
-
-on:
-  schedule:
-    - cron: "0 */12 * * *"
-  workflow_dispatch:
-  push:
-    branches:
-      - main
-
-permissions:
-  contents: write
-
-jobs:
-  generate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: Platane/snk/svg-only@v3
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            dist/github-snake.svg?color_snake=#ec4899&color_dots=#ebedf0,#9be9a8,#40c463,#30a14e,#216e39
-            dist/github-snake-dark.svg?palette=github-dark&color_snake=#ec4899&color_dots=#ebedf0,#9be9a8,#40c463,#30a14e,#216e39
-
-      - uses: crazy-max/ghaction-github-pages@v3.1.0
+<div align="center">
+  
+![streak](https://streak-stats.demolab.com?user=harithdarwish&hide_border=true&background=FFFFFF&ring=ec4899&fire=ec4899&currStreakLabel=ec4899&sideLabels=ec4899&currStreakNum=1f2328&sideNums=1f2328&dates=57606a)
