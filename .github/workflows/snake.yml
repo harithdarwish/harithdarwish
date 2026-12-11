@@ -24,3 +24,6 @@ jobs:
             dist/github-snake-dark.svg?palette=github-light&color_snake=#ec4899&color_dots=#ebedf0,#9be9a8,#40c463,#30a14e,#216e39
 
       - uses: crazy-max/ghaction-github-pages@v3.1.0
+        with:
+          build_dir: dist
+          target_branch: gh-pages
